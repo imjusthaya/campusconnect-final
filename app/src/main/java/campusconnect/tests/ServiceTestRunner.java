@@ -52,6 +52,7 @@ public final class ServiceTestRunner {
         run("TKT-1 tickets are sequential CC-0001, CC-0002 and never reused after delete", ServiceTestRunner::ticketNumbers);
         // --- search, list, sort ---
         run("SRCH-1 search by ticket, student ID, name, description; found and not found", ServiceTestRunner::searchWorks);
+        run("SRCH-2 search, status filter, category filter and sort work together", ServiceTestRunner::combinedFind);
         run("LIST-1 list shows everything; refresh after changes shows the current state", ServiceTestRunner::listAndRefresh);
         run("LIST-2 filter by category and status", ServiceTestRunner::filters);
         run("LIST-3 sort by priority, student name, shortest estimate", ServiceTestRunner::sorting);
@@ -212,6 +213,21 @@ public final class ServiceTestRunner {
         check(s.search("transcript").size() == 1, "search by description");
         check(s.search("nothing like this").isEmpty(), "not found gives an empty list, not an error");
         check(s.search("").size() == 5 && s.search(null).size() == 5, "blank search lists everything");
+    }
+
+    private static void combinedFind() throws Exception {
+        RequestService s = newService();
+        loadTsa2Sample(s);
+        s.updateStatus("CC-0001", RequestStatus.IN_PROGRESS);
+        check(s.find("", null, null, null).size() == 5, "no conditions lists everything");
+        check(s.find("justine", null, null, null).size() == 2, "keyword matches two students");
+        List<ServiceRequest> advisingJustine = s.find("justine", null, RequestCategory.ADVISING, null);
+        check(advisingJustine.size() == 1 && advisingJustine.get(0).getTicketNumber().equals("CC-0003"),
+                "keyword plus category narrows to CC-0003");
+        check(s.find("", RequestStatus.IN_PROGRESS, RequestCategory.ENROLLMENT, null).size() == 1,
+                "status plus category");
+        check(s.find("maxine", RequestStatus.PENDING, null, null).isEmpty(), "Maxine's request is IN_PROGRESS, not PENDING");
+        check(s.find("", null, null, RequestSort.PRIORITY_HIGH_FIRST).get(0).getPriority() == 5, "sort applies after filtering");
     }
 
     private static void listAndRefresh() throws Exception {

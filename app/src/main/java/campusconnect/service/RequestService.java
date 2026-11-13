@@ -104,6 +104,20 @@ public final class RequestService {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Search, filter and sort in one call (what the Requests screen needs).
+     * A blank keyword, null status or null category means "any"; a null sort means oldest first.
+     */
+    public List<ServiceRequest> find(String keyword, RequestStatus status, RequestCategory category,
+                                     RequestSort sort) {
+        RequestSort order = (sort == null) ? RequestSort.TICKET : sort;
+        return search(keyword).stream()
+                .filter(r -> status == null || r.getStatus() == status)
+                .filter(r -> category == null || r.getCategory() == category)
+                .sorted(order.comparator())
+                .collect(Collectors.toList());
+    }
+
     public List<Student> listStudents() {
         return repository.findAllStudents().stream()
                 .sorted(Comparator.comparing((Student s) -> s.getName().toLowerCase(Locale.ROOT)))
