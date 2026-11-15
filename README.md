@@ -12,3 +12,4 @@ Database setup
 Haya: 
 Maxine: 
 Amitie: 
+Bea: 
