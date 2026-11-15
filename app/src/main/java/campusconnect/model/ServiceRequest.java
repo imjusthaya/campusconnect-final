@@ -11,6 +11,8 @@ import campusconnect.exception.ValidationException;
 public abstract class ServiceRequest implements Prioritizable {
     public static final int MIN_PRIORITY = 1;
     public static final int MAX_PRIORITY = 5;
+    /** Longest description the database column can store. */
+    public static final int MAX_DESCRIPTION_LENGTH = 500;
 
     private long requestId;              // 0 until the repository assigns it
     private final Student student;
@@ -28,7 +30,7 @@ public abstract class ServiceRequest implements Prioritizable {
         this.student = student;
         this.category = category;
         this.priority = priority;
-        this.description = Validator.requireText(description, "Description");
+        this.description = Validator.requireText(description, "Description", MAX_DESCRIPTION_LENGTH);
     }
 
     /** Creates the right subclass for the category (any letter case). */

@@ -1,5 +1,6 @@
 package campusconnect.repository;
 
+import campusconnect.exception.RequestException;
 import campusconnect.model.ServiceRequest;
 import campusconnect.model.Student;
 import java.util.List;
@@ -28,4 +29,19 @@ public interface RequestRepository {
 
     /** Removes the request. Returns true if it existed. */
     boolean deleteRequest(long requestId);
+
+    /** Work that must succeed or fail as ONE unit (for example: save the new student AND the request). */
+    @FunctionalInterface
+    interface Work<T> {
+        T run() throws RequestException;
+    }
+
+    /**
+     * Runs the work as one transaction. A database version commits when the work finishes normally
+     * and rolls EVERYTHING back if it throws, so a half-finished change is never stored.
+     * The in-memory version has nothing to undo, so it simply runs the work.
+     */
+    default <T> T inTransaction(Work<T> work) throws RequestException {
+        return work.run();
+    }
 }

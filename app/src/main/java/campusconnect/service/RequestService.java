@@ -53,18 +53,23 @@ public final class RequestService {
         Student typed = new Student(studentId, studentName);
         ServiceRequest request = ServiceRequest.create(typed, category, priority, description);
 
-        Optional<Student> existing = repository.findStudent(typed.getStudentId());
-        if (existing.isPresent()) {
-            if (!existing.get().getName().equalsIgnoreCase(typed.getName())) {
-                throw new RuleViolationException("Student ID " + typed.getStudentId() + " is already registered as \""
-                        + existing.get().getName() + "\".");
+        final ServiceRequest checked = request;
+        // One transaction: a new student and the request are stored together, or neither is stored.
+        return repository.inTransaction(() -> {
+            ServiceRequest toStore = checked;
+            Optional<Student> existing = repository.findStudent(typed.getStudentId());
+            if (existing.isPresent()) {
+                if (!existing.get().getName().equalsIgnoreCase(typed.getName())) {
+                    throw new RuleViolationException("Student ID " + typed.getStudentId() + " is already registered as \""
+                            + existing.get().getName() + "\".");
+                }
+                // Use the stored student so the same person is always the same object.
+                toStore = ServiceRequest.create(existing.get(), category, priority, description);
+            } else {
+                repository.saveStudent(typed);
             }
-            // Use the stored student so the same person is always the same object.
-            request = ServiceRequest.create(existing.get(), category, priority, description);
-        } else {
-            repository.saveStudent(typed);
-        }
-        return repository.saveRequest(request);
+            return repository.saveRequest(toStore);
+        });
     }
 
     // ------------------------------------------------------------------ find, search, list
@@ -140,6 +145,10 @@ public final class RequestService {
      * and moves it to IN_PROGRESS. IN_PROGRESS and COMPLETED requests are never picked again.
      */
     public ProcessResult processNext() throws RequestException {
+        return repository.inTransaction(this::pickNext);
+    }
+
+    private ProcessResult pickNext() throws RequestException {
         Optional<ServiceRequest> next = repository.findAllRequests().stream()
                 .filter(r -> r.getStatus() == RequestStatus.PENDING)
                 .min(RequestSort.PRIORITY_HIGH_FIRST.comparator());

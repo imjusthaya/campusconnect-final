@@ -1,6 +1,7 @@
 package campusconnect.ui;
 
 import campusconnect.exception.RequestException;
+import campusconnect.exception.StorageException;
 import campusconnect.service.ProcessResult;
 import campusconnect.service.RequestService;
 import java.awt.BorderLayout;
@@ -158,7 +159,8 @@ public final class MainFrame extends JFrame implements UiContext {
                 + "  PENDING -> IN_PROGRESS -> COMPLETED. No skipping, no going back.\n\n"
                 + "Process Next takes the PENDING request with the highest priority (earliest entered if tied)\n"
                 + "and moves it to IN_PROGRESS. A deleted ticket number is never used again.\n\n"
-                + "Data is kept in memory only for now: it is lost when you close the program.";
+                + "Data is saved in the MariaDB database named in the window title. In TEMPORARY memory mode\n"
+                + "(shown in the title) nothing is saved and everything is lost when you close the program.";
     }
 
     // ------------------------------------------------------------------ UiContext
@@ -226,6 +228,10 @@ public final class MainFrame extends JFrame implements UiContext {
         if (problem instanceof RequestException) {
             JOptionPane.showMessageDialog(this, problem.getMessage(), "Cannot do that", JOptionPane.WARNING_MESSAGE);
             setStatus(problem.getMessage());
+        } else if (problem instanceof StorageException) {
+            LOG.log(Level.WARNING, "Database problem", problem);
+            JOptionPane.showMessageDialog(this, problem.getMessage(), "Database problem", JOptionPane.ERROR_MESSAGE);
+            setStatus("Database problem. The data on screen may be out of date; try again.");
         } else {
             LOG.log(Level.SEVERE, "Unexpected error", problem);
             JOptionPane.showMessageDialog(this, "Something went wrong: " + problem,
