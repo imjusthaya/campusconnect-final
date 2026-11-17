@@ -50,6 +50,7 @@ public final class MainFrame extends JFrame implements UiContext {
         this.service = service;
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setBackground(Theme.BG);
+        setIconImages(Theme.windowIcons());
 
         dashboardPanel = new DashboardPanel(this);
         requestsPanel = new RequestsPanel(this);
@@ -87,6 +88,29 @@ public final class MainFrame extends JFrame implements UiContext {
         javax.swing.SwingUtilities.invokeLater(pages::requestFocusInWindow);
     }
 
+    // ------------------------------------------------------------------ light / dark mode
+
+    /**
+     * Changes the look by opening a new window with the other palette (the service and all its data are kept)
+     * and closing this one. The page, the date and the window size are carried over.
+     */
+    private void switchMode() {
+        if (busy) {
+            setStatus("Please wait for the current action to finish before changing the look.");
+            return;
+        }
+        Theme.setDark(!Theme.isDark());
+        MainFrame next = new MainFrame(service);
+        next.setTitle(getTitle());
+        next.showPage(current);
+        if ((getExtendedState() & MAXIMIZED_BOTH) == 0) {
+            next.setExtendedState(NORMAL);
+            next.setBounds(getBounds());
+        }
+        next.setVisible(true);
+        dispose();
+    }
+
     // ------------------------------------------------------------------ top bar and footer
 
     private JPanel buildTopBar() {
@@ -117,6 +141,10 @@ public final class MainFrame extends JFrame implements UiContext {
         left.add(hamburger);
         left.add(fileButton);
         left.add(helpButton);
+        ModernButton themeButton = new ModernButton(Theme.isDark() ? "Light mode" : "Dark mode", ModernButton.Kind.QUIET);
+        themeButton.setToolTipText("Switch between the light and dark look. Your choice is remembered.");
+        themeButton.addActionListener(e -> switchMode());
+        left.add(themeButton);
 
         ModernButton newRequest = new ModernButton("New Request", ModernButton.Kind.ACCENT);
         newRequest.addActionListener(e -> showPage(Page.NEW_REQUEST));
@@ -141,7 +169,7 @@ public final class MainFrame extends JFrame implements UiContext {
         version.setFont(Theme.font(Font.PLAIN, 12));
         version.setForeground(Theme.MUTED);
         JPanel footer = new JPanel(new BorderLayout(16, 0));
-        footer.setBackground(new java.awt.Color(0xE9EEE9));
+        footer.setBackground(Theme.FOOTER);
         footer.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.LINE),
                 BorderFactory.createEmptyBorder(8, 24, 8, 24)));

@@ -30,7 +30,7 @@ final class DashboardPanel extends JPanel {
     private record Snapshot(RequestSummary summary, List<ServiceRequest> pending, int students) { }
 
     private final transient UiContext ctx;
-    private final StatCard pendingCard = new StatCard("Pending", Theme.GOLD, Theme.INK);
+    private final StatCard pendingCard = new StatCard("Pending", Theme.GOLD, Theme.INK_ON_GOLD);
     private final StatCard progressCard = new StatCard("In Progress", Theme.GREEN, Color.WHITE);
     private final StatCard completedCard = new StatCard("Completed", Theme.DEEP_GREEN, Color.WHITE);
     private final StatCard urgentCard = new StatCard("Urgent Pending", Theme.RED, Color.WHITE);
