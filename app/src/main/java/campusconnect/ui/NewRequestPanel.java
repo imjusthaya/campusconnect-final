@@ -203,7 +203,9 @@ final class NewRequestPanel extends JPanel {
         String id = idField.getText();
         String name = nameField.getText();
         RequestCategory category = (RequestCategory) categoryBox.getSelectedItem();
-        int priority = (Integer) prioritySpinner.getValue();
+        Integer typedPriority = Ui.readWholeNumber(this, prioritySpinner, "Priority", 1, 5);
+        if (typedPriority == null) return;
+        int priority = typedPriority;
         String description = descriptionArea.getText();
         ctx.run(() -> {
             var request = ctx.service().submitRequest(id, name, category.name(), priority, description);
