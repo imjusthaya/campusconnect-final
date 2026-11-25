@@ -1,7 +1,7 @@
 <!-- PROJECT LOGO -->
 <br />
 <div align="center">
-  <a href="https://github.com/imjusthaya/CC_REPO_NAME">
+  <a href="https://github.com/imjusthaya/campusconnect-final">
     <img src="images/logo.png" alt="Logo" width="80" height="80">
   </a>
 
@@ -10,7 +10,7 @@
   <p align="center">
     A Java Swing desktop application for student service requests and a priority queue.
     <br />
-    <a href="https://github.com/imjusthaya/CC_REPO_NAME"><strong>Explore the docs »</strong></a>
+    <a href="https://github.com/imjusthaya/campusconnect-final"><strong>Explore the docs »</strong></a>
     <br />
   </p>
 </div>
@@ -49,7 +49,7 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-[![CampusConnect Screen Shot][product-screenshot]](https://github.com/imjusthaya/CC_REPO_NAME/blob/main/images/logo.png)
+[![CampusConnect Screen Shot][product-screenshot]](https://github.com/imjusthaya/campusconnect-final/blob/main/images/logo.png)
 
 CampusConnect lets school service staff record student service requests (enrollment, document, payment and advising), see an estimated number of working days for each, and work through the pending requests by priority. It keeps its data in a MariaDB database, so records stay after the program is closed.
 
@@ -64,7 +64,7 @@ Main features:
 | --- | --- |
 | Version | 1.2.3 |
 | Course and section | Java Programming, TN23 – BSCSSE |
-| Team | Justine (Haya), Maxine, Bea, Amitie |
+| Team | Obosa, Novero, Robinos, Saligumba |
 | Date | November 24, 2026 |
 
 
@@ -105,7 +105,7 @@ These steps set the project up on a new Windows laptop. Allow about an hour the 
 1. Start the database. Open the XAMPP Control Panel and press Start beside Apache and beside MySQL. Both names turn green.
 2. Clone the repo, or download the ZIP from GitHub and unzip it
    ```sh
-   git clone https://github.com/imjusthaya/CC_REPO_NAME
+   git clone https://github.com/imjusthaya/campusconnect-final
    ```
 3. In NetBeans choose File, then Open Project, and select the `app` folder inside the project. It should open without red error marks.
 4. Create the database user. Open `http://localhost/phpmyadmin`, click the SQL tab, paste this with a password of your own, and press Go
@@ -239,7 +239,7 @@ database/
 
 Justine Obosa | jlobosa@fit.edu.ph
 
-Project Link: [https://github.com/imjusthaya/CC_REPO_NAME](https://github.com/imjusthaya/CC_REPO_NAME)
+Project Link: [https://github.com/imjusthaya/CC_REPO_NAME](https://github.com/imjusthaya/campusconnect-final)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
