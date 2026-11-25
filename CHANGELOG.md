@@ -2,14 +2,6 @@
 
 The newest version is first. The version also shows in the footer of the program. Evidence numbers (E-xxx) point to the screenshots in the evidence log.
 
-## Coming next
-
-Not released yet.
-
-- **Footer:** show "Version 1.2.3" (set `APP_VERSION` in `ui/Theme.java`, then Clean and Build).
-- **Sample data:** replace the real classmates' names and student numbers in the built-in sample data with made-up ones.
-- [Add any other fixes from the team's final testing, with the test number.]
-
 ## CampusConnect 1.2.3
 
 24 November 2026
@@ -99,7 +91,7 @@ CampusConnect was redesigned into layers with new screens.
 
 Evidence: E-019 to E-021.
 
-## CampusConnect 0.3.0
+## CampusConnect 0.2.0
 
 6 November 2026
 
@@ -107,18 +99,10 @@ Swing screens were added (42 source files). ServiceTestRunner passes 30 tests an
 
 Evidence: E-010 to E-012.
 
-## CampusConnect 0.2.0
+## CampusConnect 0.1.0
 
 6 November 2026
 
 The TSA2 build with ServiceTests and the TSA2 regression (7 passed).
 
 Evidence: E-004 to E-006.
-
-## CampusConnect 0.1.0
-
-[Date]
-
-[TSA1 starting version: fill in from the TSA1 submission. The starting version in the repository is still an empty `main`.]
-
-[Add TSA3 and TSA4 changes here when they are assessed.]
